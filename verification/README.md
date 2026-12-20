@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `751fde500070d0b56d91fdc3aa2bed6697c15fa2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2b95f015d148c9f73da877f7c0170d2328538a0c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为POSIX Shell 命令参数安全引用器，安全字符集直通，含空格/元字符/单引号的参数以单引号转义包裹，严拒 NUL 字节。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 12 个，为假的有 4 个。
 - 输入边界为覆盖空串、纯安全词、含空格、含单引号、含 $ 元字符与含 NUL 字节共 24 组样本。
-- 契约文件 SHA-256 为 `0b64ba8d4f3cc31ee93b964c288d6f338a6123ca137b863fa55f3521995eceff`。
+- 契约文件 SHA-256 为 `89e88999807390ab14b927df4e380ba4a4018914028d76fbcf5cf25c4bb82f95`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::is_safe_bare(arg) {` 改为 `    if arg.len > 0 {` 后，第 4 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if cli_shellquote_core::is_safe_bare(arg) {` 改为 `    if arg.len > 0 {` 后，第 4 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

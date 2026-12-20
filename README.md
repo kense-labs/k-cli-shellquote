@@ -1,6 +1,6 @@
 # k-cli-shellquote
 
-K0818 · 命令参数引用 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0818 · 命令参数引用 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 POSIX Shell 命令参数安全引用器，安全字符集直通，含空格/元字符/单引号的参数以单引号转义包裹，严拒 NUL 字节。
 
@@ -11,7 +11,7 @@ POSIX Shell 命令参数安全引用器，安全字符集直通，含空格/元�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_shellquote;`：
 
 ```sh
-k add kense-labs/k-cli-shellquote --version "^0.1.0"
+k add kense-labs/k-cli-shellquote --version "^0.1.1"
 k lock
 k audit
 ```
