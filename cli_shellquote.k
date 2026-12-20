@@ -1,7 +1,7 @@
 namespace cli_shellquote;
 
 import std;
-import .internal.core;
+import .internal.cli_shellquote_core;
 
 struct QuoteResult {
     ok:     bool      = false,
@@ -18,13 +18,13 @@ fn shellquote_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn quote_arg(arg: const u8[:]) -> QuoteResult {
-    if core::has_nul(arg) {
+    if cli_shellquote_core::has_nul(arg) {
         return QuoteResult { ok: false, rc: 1, .. };
     }
     if arg.len == 0 {
         return QuoteResult { ok: true, rc: 0, quoted: true, text: "''" };
     }
-    if core::is_safe_bare(arg) {
+    if cli_shellquote_core::is_safe_bare(arg) {
         if arg.len > 127 { return QuoteResult { ok: false, rc: 2, .. }; }
         var r = QuoteResult { ok: true, rc: 0, quoted: false, .. };
         r.text = arg;

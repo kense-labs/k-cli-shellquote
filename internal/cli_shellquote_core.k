@@ -1,4 +1,4 @@
-namespace core;
+namespace cli_shellquote_core;
 
 import std;
 
