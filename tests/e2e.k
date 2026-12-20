@@ -16,5 +16,14 @@ fn main() {
     let e = cli_shellquote::quote_arg(nul_arg[..]);
     assert(!e.ok && e.rc == 1);
     assert(cli_shellquote::shellquote_diagnostic(e.rc) == "nul_byte_not_representable");
+    assert(cli_shellquote::shellquote_diagnostic(2) == "quoted_arg_overflow");
+    assert(cli_shellquote::shellquote_diagnostic(99) == "unknown_error");
+    let r0 = cli_shellquote::quote_arg("");
+    assert(r0.ok && r0.quoted && r0.text[..] == "''");
+    var big: u8[>..] = [];
+    big.push(32);
+    for _ in 0..130 { big.push(97); }
+    let e2 = cli_shellquote::quote_arg(big[..]);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
