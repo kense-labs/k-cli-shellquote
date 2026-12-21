@@ -10,14 +10,14 @@ struct QuoteResult {
     text:   u8[..127] = "",
 }
 
-fn shellquote_diagnostic(rc: i64) -> const u8[:] {
+inline fn shellquote_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "nul_byte_not_representable"; }
     if rc == 2 { return "quoted_arg_overflow"; }
     return "unknown_error";
 }
 
-fn quote_arg(arg: const u8[:]) -> QuoteResult {
+inline fn quote_arg(arg: const u8[:]) -> QuoteResult {
     if cli_shellquote_core::has_nul(arg) {
         return QuoteResult { ok: false, rc: 1, .. };
     }
